@@ -65,6 +65,25 @@ describe('interpreterDiscovery', () => {
     expect(result.filter((item: LanguageInterpreter) => item.languageId === 'go')).to.have.length(1);
   });
 
+  it('keeps bash as the command instead of a resolved executable path', () => {
+    const discovery = loadDiscoveryModule();
+    discovery.setFindExecutableOverrideForTest((executable: string) => {
+      if (executable === 'bash') {
+        return 'C:\\Program Files\\Git\\bin\\bash.exe';
+      }
+      return undefined;
+    });
+
+    const result = discovery.appendAvailableLocalInterpreters([], DEFAULT_INTERPRETERS);
+    const bash = result.find((item: LanguageInterpreter) => item.languageId === 'shellscript');
+
+    expect(bash).to.deep.equal({
+      languageId: 'shellscript',
+      label: 'Bash',
+      path: 'bash',
+    });
+  });
+
   it('prefers Git Bash over WSL System32 bash', () => {
     const { pickPreferredExecutable } = proxyquire.noCallThru()('../../interpreter/interpreterDiscovery', {}) as {
       pickPreferredExecutable: (executable: string, candidates: string[]) => string | undefined;

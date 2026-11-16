@@ -85,6 +85,11 @@ function isAlwaysAvailable(interpreter: LanguageInterpreter): boolean {
   return interpreter.languageId === 'html';
 }
 
+/** Bash is run as the `bash` command; do not replace it with a resolved executable path. */
+function usesLiteralCommand(interpreter: LanguageInterpreter): boolean {
+  return getExecutableName(interpreter.path).toLowerCase() === 'bash';
+}
+
 function isInterpreterAvailable(path: string): boolean {
   if (availabilityCache.has(path)) {
     return availabilityCache.get(path)!;
@@ -120,7 +125,7 @@ function resolveInterpreterPath(path: string): string | undefined {
 }
 
 function adaptLocalInterpreter(interpreter: LanguageInterpreter): LanguageInterpreter {
-  if (isAlwaysAvailable(interpreter)) {
+  if (isAlwaysAvailable(interpreter) || usesLiteralCommand(interpreter)) {
     return interpreter;
   }
 

@@ -37,12 +37,12 @@
     "commands": [
       {
         "command": "jsRunner.runCurrentFile",
-        "title": "Run JS File",
+        "title": "Run Current File",
         "icon": "$(play)"
       },
       {
         "command": "jsRunner.runCurrentFileNewTerminal",
-        "title": "Run JS File in New Terminal",
+        "title": "Run Current File in New Terminal",
         "icon": "$(debug-start)"
       },
       {
